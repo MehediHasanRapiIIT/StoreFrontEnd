@@ -1,0 +1,48 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <a routerLink="/dashboard" class="inline-flex items-center text-purple-600 hover:text-purple-700 font-semibold mb-8">
+    ← Back to Products
+  </a>
+
+  <div *ngIf="loading">
+    <app-loading message="Loading product..."></app-loading>
+  </div>
+
+  <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+    {{ error }}
+  </div>
+
+  <div *ngIf="product && !loading" class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-lg shadow-lg p-8">
+    <div class="flex items-center justify-center bg-gray-100 rounded-lg p-8">
+      <img [src]="product.image" [alt]="product.title" class="max-w-full max-h-96 object-contain">
+    </div>
+    <div>
+      <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ product.title }}</h1>
+      <p class="text-purple-600 text-lg font-semibold mb-4">Category: {{ product.category }}</p>
+      <p class="text-gray-600 text-lg leading-relaxed mb-6">{{ product.description }}</p>
+      
+      <!-- Updated rating section with proper null checks -->
+      <div *ngIf="product.rating && product.rating.rate != null && product.rating.count != null" 
+           class="mb-6 p-4 bg-blue-50 rounded-lg">
+        <p class="text-lg mb-2">
+          <span class="text-2xl">⭐</span>
+          <span class="font-bold text-gray-800">{{ product.rating.rate }}</span>
+          <span class="text-gray-600">({{ product.rating.count }} reviews)</span>
+        </p>
+      </div>
+
+      <div class="mb-8 p-4 bg-purple-50 rounded-lg">
+        <p class="text-gray-600 text-sm">Price</p>
+        <p class="text-5xl font-bold text-purple-600">${{ product.price }}</p>
+      </div>
+
+      <div class="flex gap-4">
+        <button class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition">
+          🛒 Add to Cart
+        </button>
+        <button class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-lg transition">
+          ❤️ Add to Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

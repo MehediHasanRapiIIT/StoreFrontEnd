@@ -1,0 +1,26 @@
+<nav class="bg-gradient-to-r from-purple-600 to-indigo-600 shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <h1 class="text-white text-2xl font-bold">📦 StoreFront</h1>
+      </div>
+      <div class="flex items-center gap-6">
+        <a *ngIf="isLoggedIn" routerLink="/dashboard" class="text-white hover:text-gray-200 transition">
+          Products
+        </a>
+        <span *ngIf="isLoggedIn" class="text-white text-sm">
+          Welcome, {{ currentUser?.username }}
+        </span>
+        <button *ngIf="isLoggedIn" 
+                (click)="logout()" 
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+          Logout
+        </button>
+        <a *ngIf="!isLoggedIn" routerLink="/login" 
+           class="bg-white text-purple-600 hover:bg-gray-100 px-4 py-2 rounded-lg font-semibold transition">
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
